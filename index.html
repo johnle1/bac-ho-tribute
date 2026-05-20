@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Kỷ niệm 136 năm Ngày sinh Chủ tịch Hồ Chí Minh | Ho Chi Minh Tribute</title>
+  <meta name="description" content="Trang web tưởng niệm và kỷ niệm 136 năm Ngày sinh Chủ tịch Hồ Chí Minh (19/5/1890 - 19/5/2026). Tìm hiểu về cuộc đời, sự nghiệp cách mạng vĩ đại và di sản của Bác.">
+  <meta name="keywords" content="Hồ Chí Minh, Bác Hồ, Ngày sinh Bác Hồ, 19 tháng 5, Tưởng niệm Bác Hồ, Lịch sử Việt Nam, Việt Nam">
+  <meta name="author" content="Tribute to President Ho Chi Minh">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kỷ niệm 136 năm Ngày sinh Chủ tịch Hồ Chí Minh">
+  <meta property="og:description" content="Trang tưởng niệm bày tỏ lòng kính yêu và biết ơn vô hạn đối với Người Cha già dân tộc - Anh hùng giải phóng dân tộc, Nhà văn hóa kiệt xuất Hồ Chí Minh.">
+  <meta property="og:image" content="assets/uncle_ho.jpg">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Canvas for Lotus and Star Particles -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Navigation & Controls Header -->
+  <header class="app-header">
+    <div class="logo">
+      <svg class="header-star" viewBox="0 0 24 24" width="24" height="24">
+        <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" fill="#FFD700" />
+      </svg>
+      <span class="logo-text lang-vi">HỒ CHÍ MINH</span>
+      <span class="logo-text lang-en">HO CHI MINH</span>
+      <span class="logo-text lang-fr">HO CHI MINH</span>
+      <span class="logo-text lang-zh">胡志明</span>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Language Dropdown -->
+      <div class="lang-dropdown" id="lang-dropdown">
+        <button id="lang-btn" aria-haspopup="listbox" aria-expanded="false" class="lang-select-btn" aria-label="Select Language">
+          <span class="current-lang-flag">🇻🇳</span>
+          <span class="current-lang-name">VI</span>
+          <svg class="dropdown-chevron" viewBox="0 0 24 24" width="14" height="14">
+            <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+          </svg>
+        </button>
+        <ul class="lang-dropdown-menu" role="listbox" aria-label="Select language">
+          <li data-lang="vi" role="option" aria-selected="true" class="active">
+            <span class="lang-flag">🇻🇳</span> Tiếng Việt
+          </li>
+          <li data-lang="en" role="option" aria-selected="false">
+            <span class="lang-flag">🇬🇧</span> English
+          </li>
+          <li data-lang="fr" role="option" aria-selected="false">
+            <span class="lang-flag">🇫🇷</span> Français
+          </li>
+          <li data-lang="zh" role="option" aria-selected="false">
+            <span class="lang-flag">🇨🇳</span> 中文
+          </li>
+        </ul>
+      </div>
+
+      <!-- Music Toggle Button -->
+      <button id="music-toggle" aria-label="Toggle ambient music" class="btn-icon">
+        <span class="sound-wave-icon">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="lang-vi music-btn-text">Nhạc nền</span>
+        <span class="lang-en music-btn-text">Ambient Music</span>
+        <span class="lang-fr music-btn-text">Musique</span>
+        <span class="lang-zh music-btn-text">音乐</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      
+      <!-- Realistic Waving Vietnam Flag (SVG) -->
+      <div class="flag-container" aria-hidden="true">
+        <svg class="vietnam-flag" viewBox="0 0 300 200">
+          <defs>
+            <!-- Waving displacement filter to simulate movement -->
+            <filter id="wave" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="2" result="noise" seed="5"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+          <g filter="url(#wave)">
+            <rect width="300" height="200" fill="#DA251D" />
+            <polygon points="150,55 159,85 188,85 165,103 174,133 150,115 126,133 135,103 112,85 141,85" fill="#FFFF00" />
+          </g>
+        </svg>
+        <div class="flag-shadow"></div>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="lang-vi">Kỷ Niệm 136 Năm Ngày Sinh</span>
+        <span class="lang-en">Celebrating the 136th Birthday of</span>
+        <span class="lang-fr">Célébration du 136e Anniversaire du</span>
+        <span class="lang-zh">纪念诞辰136周年</span>
+        <br>
+        <span class="highlight-title lang-vi">Chủ Tịch Hồ Chí Minh</span>
+        <span class="highlight-title lang-en">President Ho Chi Minh</span>
+        <span class="highlight-title lang-fr">Président Ho Chi Minh</span>
+        <span class="highlight-title lang-zh">胡志明主席</span>
+      </h1>
+      
+      <p class="hero-dates">19.05.1890 — 02.09.1969</p>
+      
+      <p class="hero-desc">
+        <span class="lang-vi">Anh hùng giải phóng dân tộc vĩ đại, Nhà văn hóa kiệt xuất của Việt Nam.</span>
+        <span class="lang-en">A great hero of national liberation, an outstanding man of culture of Vietnam.</span>
+        <span class="lang-fr">Héros de la libération nationale et éminent homme de culture du Vietnam.</span>
+        <span class="lang-zh">越南伟大的民族解放英雄、杰出文化家。</span>
+      </p>
+
+      <a href="#quote-section" class="scroll-down-btn" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Quote Section -->
+  <section class="quote-section" id="quote-section">
+    <div class="container">
+      <div class="quote-card">
+        <span class="quote-mark open-quote">“</span>
+        <blockquote class="quote-text">
+          <span class="lang-vi">Không có gì quý hơn độc lập, tự do.</span>
+          <span class="lang-en">Nothing is more precious than independence and freedom.</span>
+          <span class="lang-fr">Rien n'est plus précieux que l'indépendance et la liberté.</span>
+          <span class="lang-zh">没有什么比独立和自由更可贵。</span>
+        </blockquote>
+        <cite class="quote-author">
+          <span class="lang-vi">— Lời kêu gọi chống Mỹ cứu nước (17/07/1966)</span>
+          <span class="lang-en">— Appeal to the Nation for Resistance (July 17, 1966)</span>
+          <span class="lang-fr">— Appel à la Nation pour la Résistance (17 juillet 1966)</span>
+          <span class="lang-zh">— 全国抗战号召书（1966年7月17日）</span>
+        </cite>
+        <span class="quote-mark close-quote">”</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portrait & Biography Overview -->
+  <section class="bio-section" id="biography">
+    <div class="container grid-2">
+      <div class="bio-portrait-wrapper">
+        <div class="gold-frame">
+          <img src="assets/uncle_ho.jpg" alt="Chủ tịch Hồ Chí Minh" class="bio-portrait" loading="lazy">
+        </div>
+        <div class="portrait-caption">
+          <span class="lang-vi">Chân dung Chủ tịch Hồ Chí Minh kính yêu</span>
+          <span class="lang-en">Portrait of beloved President Ho Chi Minh</span>
+          <span class="lang-fr">Portrait du bien-aimé Président Ho Chi Minh</span>
+          <span class="lang-zh">敬爱的胡志明主席肖像</span>
+        </div>
+      </div>
+      
+      <div class="bio-text-wrapper">
+        <h2 class="section-title">
+          <span class="lang-vi">Người Cha Già Kính Yêu</span>
+          <span class="lang-en">The Father of the Nation</span>
+          <span class="lang-fr">Le Père de la Nation</span>
+          <span class="lang-zh">敬爱的国父</span>
+        </h2>
+        
+        <p class="bio-p">
+          <span class="lang-vi">Chủ tịch Hồ Chí Minh (tên khai sinh là Nguyễn Sinh Cung, thường được gọi thân thương là Bác Hồ) là người thầy vĩ đại của cách mạng Việt Nam, vị lãnh tụ vô vàn kính yêu của giai cấp công nhân và toàn thể dân tộc Việt Nam. Người hiến dâng cả đời mình cho sự nghiệp độc lập dân tộc và tự do của nhân dân.</span>
+          <span class="lang-en">President Ho Chi Minh (born Nguyen Sinh Cung, affectionately called Uncle Ho) is the great teacher of the Vietnamese revolution and the beloved leader of the nation. He dedicated his entire life to the cause of national independence and the freedom of the Vietnamese people.</span>
+          <span class="lang-fr">Le Président Ho Chi Minh (né Nguyen Sinh Cung, affectueusement appelé Oncle Ho) est le grand maître de la révolution vietnamienne et le leader bien-aimé de la nation. Il a consacré toute sa vie à la cause de l'indépendance nationale et de la liberté du peuple vietnamien.</span>
+          <span class="lang-zh">胡志明主席（原名阮生恭，被亲切地称为“胡伯伯”）是越南革命的伟大导师和敬爱的民族领袖。他将毕生精力奉献给越南民族解放和人民自由事业。</span>
+        </p>
+
+        <p class="bio-p">
+          <span class="lang-vi">Di sản lớn nhất Người để lại không chỉ là một đất nước độc lập, thống nhất, mà còn là một tấm gương đạo đức sáng ngời về sự giản dị, cần, kiệm, liêm, chính, chí công vô tư, cùng tình yêu thương bao la dành cho tất cả mọi người, đặc biệt là các cháu thiếu niên, nhi đồng.</span>
+          <span class="lang-en">The greatest legacy he left behind is not only an independent and unified nation, but also a shining moral example of simplicity, industriousness, integrity, and selflessness, combined with an immense love for everyone, especially children and youth.</span>
+          <span class="lang-fr">Le plus grand héritage qu'il a laissé derrière lui n'est pas seulement une nation indépendante et unifiée, mais aussi un brillant exemple moral de simplicité, d'assiduité, d'intégrité et de désintéressement, combiné à un amour immense pour chacun, en particulier les enfants et les jeunes.</span>
+          <span class="lang-zh">他留下最伟大的遗产不仅是一个独立和统一的国家，还有简单、勤劳、正直、无私的闪亮道德范例，以及对所有人，特别是儿童和青少年的无限关爱。</span>
+        </p>
+
+        <div class="bio-highlights">
+          <div class="highlight-item">
+            <span class="highlight-num">30</span>
+            <span class="highlight-lbl">
+              <span class="lang-vi">Năm bôn ba tìm đường cứu nước</span>
+              <span class="lang-en">Years traveling to find the path</span>
+              <span class="lang-fr">Années de voyage pour la patrie</span>
+              <span class="lang-zh">寻国救路历程（年）</span>
+            </span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">1945</span>
+            <span class="highlight-lbl">
+              <span class="lang-vi">Khai sinh nước Việt Nam mới</span>
+              <span class="lang-en">Birth of the new Democratic Vietnam</span>
+              <span class="lang-fr">Naissance du nouveau Vietnam</span>
+              <span class="lang-zh">诞生越南民主共和国</span>
+            </span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-num">UNESCO</span>
+            <span class="highlight-lbl">
+              <span class="lang-vi">Anh hùng giải phóng dân tộc, Danh nhân văn hóa</span>
+              <span class="lang-en">Hero of National Liberation, Man of Culture</span>
+              <span class="lang-fr">Héros de la Libération, Homme de Culture</span>
+              <span class="lang-zh">民族解放英雄、世界文化名人</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrollytelling Timeline (His Life's Journey) -->
+  <section class="timeline-section" id="timeline">
+    <div class="timeline-header text-center">
+      <h2 class="section-title text-center">
+        <span class="lang-vi">Hành Trình Cuộc Đời</span>
+        <span class="lang-en">Chronology of a Legendary Life</span>
+        <span class="lang-fr">Chronologie d'une Vie Légendaire</span>
+        <span class="lang-zh">传奇一生的光辉历程</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="lang-vi">Các mốc lịch sử quan trọng trong cuộc đời cách mạng của Bác Hồ</span>
+        <span class="lang-en">Key historical milestones in Uncle Ho's revolutionary journey</span>
+        <span class="lang-fr">Principaux jalons du parcours révolutionnaire de l'Oncle Ho</span>
+        <span class="lang-zh">胡志明主席革命生涯的关键历史里程碑</span>
+      </p>
+    </div>
+
+    <!-- Timeline Wrapper for Scroll-driven animations -->
+    <div class="timeline-container">
+      <div class="timeline-line" aria-hidden="true"></div>
+
+      <!-- Timeline Item 1 -->
+      <div class="timeline-item" id="item-1">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">1890 – 1911</div>
+          <h3 class="timeline-card-title">
+            <span class="lang-vi">Thời Niên Thiếu & Khát Vọng Cứu Nước</span>
+            <span class="lang-en">Youth & Spark of Patriotism</span>
+            <span class="lang-fr">Jeunesse & Étincelle de Patriotisme</span>
+            <span class="lang-zh">青年时代与救国志向</span>
+          </h3>
+          <p class="timeline-card-desc">
+            <span class="lang-vi">Sinh ngày 19/5/1890 tại làng Chùa (quê ngoại) và sống ở làng Sen (quê nội), Nam Đàn, Nghệ An. Lớn lên trong cảnh đất nước lầm than dưới ách thực dân, Người nuôi chí lớn giải phóng Tổ quốc. Ngày 5/6/1911, từ Bến Nhà Rồng, chàng thanh niên Nguyễn Tất Thành bước lên tàu Đô đốc Latouche-Tréville ra nước ngoài, mở đầu cuộc hành trình vĩ đại.</span>
+            <span class="lang-en">Born on May 19, 1890, in Kim Lien, Nam Dan, Nghe An. Witnessing his people's suffering under colonial rule, he nurtured a desire to reclaim national freedom. On June 5, 1911, as Nguyen Tat Thành, he boarded the French merchant ship Admiral Latouche-Tréville at Nha Rong Harbor, starting his historic journey to the West.</span>
+            <span class="lang-fr">Né le 19 mai 1890 à Kim Lien, Nam Dan, Nghe An. Témoin des souffrances de son peuple, il nourrit le désir de reconquérir la liberté. Le 5 juin 1911, sous le nom de Nguyen Tat Thanh, il embarque sur le navire marchand français Amiral Latouche-Tréville au port de Nha Rong, entamant son voyage vers l'Occident.</span>
+            <span class="lang-zh">1890年5月19日出生于义安省南坛县金莲村。目睹国家在殖民统治下的苦难，他树立了争取自由的志向。1911年6月5日，他化名阮必成，在阮惠港登上法国商船“拉图什-特雷维尔都督”号，开启了前往西方的救国之路。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 2 -->
+      <div class="timeline-item" id="item-2">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">1911 – 1941</div>
+          <h3 class="timeline-card-title">
+            <span class="lang-vi">30 Năm Bôn Ba Khắp Thế Giới</span>
+            <span class="lang-en">Thirty Years of Global Search</span>
+            <span class="lang-fr">Trente ans de recherche mondiale</span>
+            <span class="lang-zh">三十载海外寻路历程</span>
+          </h3>
+          <p class="timeline-card-desc">
+            <span class="lang-vi">Hành trình qua nhiều nước (Pháp, Anh, Mỹ, Liên Xô, Trung Quốc...). Nguyễn Ái Quốc tham gia sáng lập Đảng Cộng sản Pháp năm 1920, tìm thấy con đường giải phóng thông qua chủ nghĩa Mác-Lênin. Ngày 3/2/1930, Người chủ trì Hội nghị thành lập Đảng Cộng sản Việt Nam tại Hồng Kông, tạo bước ngoặt quyết định cho cách mạng nước nhà.</span>
+            <span class="lang-en">Traveling through Europe, America, Africa, and Asia. Under the name Nguyen Ai Quoc, he participated in founding the French Communist Party in 1920 and discovered the path to national liberation. On February 3, 1930, in Hong Kong, he established the Communist Party of Vietnam, uniting various patriotic factions.</span>
+            <span class="lang-fr">Voyageant à travers l'Europe, l'Amérique, l'Afrique et l'Asie. Sous le nom de Nguyen Ai Quoc, il participe à la fondation du Parti Communiste Français en 1920. Le 3 février 1930, à Hong Kong, il fonde le Parti Communiste du Vietnam, unissant les factions patriotiques.</span>
+            <span class="lang-zh">足迹遍及欧洲、美洲、法国、苏联和中国等地。以“阮爱国”之名，于1920年参与创立法国共产党，并找到了民族解放的道路。1930年2月3日，他在香港主持会议并创立了越南共产党，为越南革命迎来了决定性的转折点。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 3 -->
+      <div class="timeline-item" id="item-3">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">1941 – 1945</div>
+          <h3 class="timeline-card-title">
+            <span class="lang-vi">Trở Về Tổ Quốc & Cách Mạng Tháng Tám</span>
+            <span class="lang-en">The Return & Declaration of Independence</span>
+            <span class="lang-fr">Le retour & la Déclaration d'Indépendance</span>
+            <span class="lang-zh">重返祖国与八月革命</span>
+          </h3>
+          <p class="timeline-card-desc">
+            <span class="lang-vi">Đầu năm 1941, Người trở về nước trực tiếp lãnh đạo cách mạng tại hang Pác Bó (Cao Bằng). Người sáng lập Mặt trận Việt Minh và chỉ đạo thành lập Đội Việt Nam Tuyên truyền Giải phóng quân. Tháng 8/1945, dưới sự lãnh đạo của Đảng và Bác Hồ, nhân dân cả nước vùng lên giành chính quyền. Ngày 2/9/1945 tại Quảng trường Ba Đình, Người đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.</span>
+            <span class="lang-en">In early 1941, he returned to Vietnam, setting up headquarters in Pac Bo Cave, Cao Bang. He founded the Viet Minh Front to coordinate national resistance. Following the successful August Revolution, on September 2, 1945, President Ho Chi Minh read the Declaration of Independence at Ba Dinh Square, establishing Southeast Asia's first democratic republic.</span>
+            <span class="lang-fr">Au début de 1941, il retourne au Vietnam, s'installant dans la grotte de Pac Bo, Cao Bang. Il fonde le Front Viet Minh. Après le succès de la révolution d'Août, le 2 septembre 1945, le Président Ho Chi Minh lit la Déclaration d'Indépendance sur la place Ba Dinh, établissant la première république démocratique d'Asie du Sud-Est.</span>
+            <span class="lang-zh">1941年初，他回到越南，在高平省北坡洞亲自领导革命。他创立了越盟阵线并指导成立了越南解放军宣传队。1945年8月革命成功后，于9月2日在巴亭广场宣读《独立宣言》，宣告成立越南民主共和国。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 4 -->
+      <div class="timeline-item" id="item-4">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">1945 – 1954</div>
+          <h3 class="timeline-card-title">
+            <span class="lang-vi">9 Năm Kháng Chiến Trường Kỳ</span>
+            <span class="lang-en">Defending Independence (Anti-French War)</span>
+            <span class="lang-fr">Défendre l'Indépendance (Guerre Anti-Française)</span>
+            <span class="lang-zh">九年长期抗战（抗法战争）</span>
+          </h3>
+          <p class="timeline-card-desc">
+            <span class="lang-vi">Để bảo vệ nền độc lập non trẻ, Bác Hồ kêu gọi toàn quốc kháng chiến chống thực dân Pháp quay lại xâm lược. Bác cùng Trung ương Đảng lãnh đạo chiến tranh nhân dân trường kỳ, gian khổ. Với chiến dịch Điện Biên Phủ "lừng lẫy năm châu, chấn động địa cầu" năm 1954, thực dân Pháp buộc phải ký Hiệp định Giơ-ne-vơ lập lại hòa bình ở Đông Dương.</span>
+            <span class="lang-en">To safeguard the young republic, President Ho Chi Minh initiated the National Resistance. Living in simple jungle caves in Viet Bac, he guided the nation through nine years of hard guerrilla warfare, culminating in the decisive victory of Dien Bien Phu in 1954, which put an end to French colonial rule.</span>
+            <span class="lang-fr">Pour sauvegarder la jeune république, le Président Ho Chi Minh initie la Résistance Nationale. Vivant dans les grottes du Viet Bac, il guide la nation à travers neuf ans de guérilla, culminant avec la victoire historique de Dien Bien Phu en 1954, mettant fin à la domination coloniale française.</span>
+            <span class="lang-zh">为保护年轻的民主政权，胡伯伯号召全国抗战击退法国侵略者。他与党中央共同领导了长期艰苦的人民战争。随着1954年“名震五洲、震动地球”的奠边府战役胜利，法国被迫签署《日内瓦协定》，恢复印度支那和平。</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Item 5 -->
+      <div class="timeline-item" id="item-5">
+        <div class="timeline-dot" aria-hidden="true"></div>
+        <div class="timeline-card">
+          <div class="timeline-date">1954 – 1969</div>
+          <h3 class="timeline-card-title">
+            <span class="lang-vi">Xây Dựng Miền Bắc & Khát Vọng Thống Nhất</span>
+            <span class="lang-en">Building the North & Quest for Unity</span>
+            <span class="lang-fr">Construire le Nord & Quête d'Unité</span>
+            <span class="lang-zh">建设北方与统一愿望</span>
+          </h3>
+          <p class="timeline-card-desc">
+            <span class="lang-vi">Người tiếp tục lãnh đạo xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh giải phóng miền Nam, thống nhất đất nước. Bác Hồ luôn hướng về miền Nam ruột thịt với khát vọng non sông liền một dải. Người từ trần ngày 2/9/1969 trong niềm tiếc thương vô hạn của đồng bào cả nước và bạn bè quốc tế. Tâm nguyện thống nhất Tổ quốc được hoàn thành vẻ vang vào mùa xuân năm 1975.</span>
+            <span class="lang-en">He led the reconstruction of North Vietnam and supported the liberation struggle of South Vietnam. His constant dream was the peaceful reunification of the country. He passed away on September 2, 1969. His legacy and dream of a fully unified and independent Vietnam were achieved in the historic Spring Campaign of 1975.</span>
+            <span class="lang-fr">Il a dirigé la reconstruction du Nord et soutenu la lutte de libération du Sud. Son rêve constant était la réunification pacifique. Il est décédé le 2 septembre 1969. Son rêve d'un Vietnam uni et indépendant a été réalisé lors de la campagne de printemps 1975.</span>
+            <span class="lang-zh">他继续领导北方社会主义建设，并支持南方解放和国家统一斗争。胡伯伯时刻挂念着骨肉南方，期盼祖国早日统一。他于1969年9月2日逝世。祖国统一的夙愿在1975年春季战役中圆满实现。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stilt House Section -->
+  <section class="stilt-house-section" id="lifestyle">
+    <div class="container grid-2">
+      <div class="stilt-text">
+        <h2 class="section-title">
+          <span class="lang-vi">Ngôi Nhà Sàn Giản Dị</span>
+          <span class="lang-en">The Humble Stilt House</span>
+          <span class="lang-fr">La humble maison sur pilotis</span>
+          <span class="lang-zh">朴素的吊脚楼</span>
+        </h2>
+        <p class="stilt-p">
+          <span class="lang-vi">Nét nổi bật trong cuộc đời Bác Hồ là lối sống cực kỳ giản dị và thanh bạch. Thay vì sống tại Phủ Toàn quyền Pháp cũ lộng lẫy, Người chọn sống trong một ngôi nhà sàn gỗ nhỏ hai phòng nằm cạnh ao cá, được bao quanh bởi vườn cây xanh ngát ở Hà Nội.</span>
+          <span class="lang-en">A defining characteristic of Uncle Ho was his incredibly simple lifestyle. He chose not to live in the grand French Governor-General's Palace, but instead resided in a small, two-room wooden stilt house by a quiet fish pond, surrounded by lush gardens in Hanoi.</span>
+          <span class="lang-fr">Une caractéristique marquante de l'Oncle Ho était son style de vie incroyablement simple. Il a choisi de ne pas vivre dans le grand palais du gouverneur général français, mais a résidé dans une petite maison sur pilotis en bois de deux pièces au bord d'un étang à poissons tranquille à Hanoï.</span>
+          <span class="lang-zh">胡伯伯一生最突出的特点就是极其朴素清廉的生活方式。他没有选择居住在华丽的前法国总督府，而是选择住在河内一座被绿树环绕、紧邻鱼塘的简陋两居室木制吊脚楼里。</span>
+        </p>
+        <p class="stilt-p">
+          <span class="lang-vi">Ngôi nhà sàn của Bác đã trở thành biểu tượng tinh thần cao quý, nơi tư tưởng hòa hợp với thiên nhiên và sự khiêm tốn tối đa tỏa sáng. Ở đó chỉ có chiếc giường đơn, bàn làm việc bằng gỗ, vài cuốn sách và chiếc radio cũ, là biểu tượng của tinh thần cống hiến hết mình cho dân tộc không màng danh lợi.</span>
+          <span class="lang-en">The stilt house remains a historical symbol of modesty and alignment with nature. Containing only a single bed, a wooden desk, a few books, and a small radio, it represents a leader entirely devoted to his nation, placing personal comfort last.</span>
+          <span class="lang-fr">La maison sur pilotis reste un symbole de modestie et d'harmonie avec la nature. Contenant seulement un lit simple, un bureau en bois, quelques livres et une petite radio, elle représente un leader entièrement dévoué à sa nation, plaçant son confort personnel en dernier.</span>
+          <span class="lang-zh">这座吊脚楼已成为高尚精神的象征，展现了人与自然和谐共处以及极度谦逊的作风。屋里只有一张单人床、一张木制办公桌、几本书和一台旧收音机，象征着他为国家无私奉献、不求名利的崇高精神。</span>
+        </p>
+      </div>
+
+      <div class="stilt-visuals">
+        <!-- Photograph of President Ho Chi Minh's Stilt House -->
+        <div class="stilt-illustration-card">
+          <img class="stilt-img" src="assets/stilt_house.jpg" alt="Nhà sàn Bác Hồ - Ho Chi Minh's Stilt House" loading="lazy">
+          <div class="stilt-caption text-center">
+            <span class="lang-vi">Nhà sàn của Bác tại Hà Nội</span>
+            <span class="lang-en">Uncle Ho's Stilt House in Hanoi</span>
+            <span class="lang-fr">La maison sur pilotis d'Oncle Ho à Hanoï</span>
+            <span class="lang-zh">胡伯伯在河内的吊脚楼</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Tribute Board & Guestbook -->
+  <section class="tribute-board-section" id="tributes">
+    <div class="container">
+      <div class="tribute-header text-center">
+        <h2 class="section-title text-center">
+          <span class="lang-vi">Kính Dâng Hoa Sen & Lời Tri Ân</span>
+          <span class="lang-en">Offer a Lotus & Leave a Tribute</span>
+          <span class="lang-fr">Offrir un Lotus & Laisser un Hommage</span>
+          <span class="lang-zh">敬献荷花与感恩寄语</span>
+        </h2>
+        <p class="section-subtitle">
+          <span class="lang-vi">Bày tỏ lòng thành kính và tri ân sâu sắc tới Chủ tịch Hồ Chí Minh</span>
+          <span class="lang-en">Express your deepest gratitude and respect to President Ho Chi Minh</span>
+          <span class="lang-fr">Exprimez votre profonde gratitude et votre respect envers le Président Ho Chi Minh</span>
+          <span class="lang-zh">表达对胡志明主席的崇高敬意与深切缅怀</span>
+        </p>
+      </div>
+
+      <div class="grid-2 mt-4">
+        <!-- Interactive Lotus Column -->
+        <div class="lotus-interactive-card glass-card">
+          <div class="lotus-animation-area">
+            <!-- Center large glowing lotus -->
+            <div class="glowing-lotus-wrapper" id="lotus-button-trigger">
+              <svg class="glowing-lotus-svg" viewBox="0 0 100 100" width="120" height="120">
+                <defs>
+                  <radialGradient id="lotusGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff0f5" />
+                    <stop offset="50%" stop-color="#ffb6c1" />
+                    <stop offset="100%" stop-color="#ff1493" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Lotus Petals outer layer -->
+                <path d="M50,20 Q65,45 50,80 Q35,45 50,20 Z" fill="#ffb6c1" opacity="0.9"/>
+                <path d="M50,25 Q80,45 50,80 Q20,45 50,25 Z" fill="#ff80df" opacity="0.7"/>
+                <!-- Petals diagonal layers -->
+                <path d="M50,80 Q90,65 50,30 Q10,65 50,80 Z" fill="#ff66cc" opacity="0.6"/>
+                <path d="M50,80 Q100,80 50,45 Q0,80 50,80 Z" fill="#ff3399" opacity="0.5"/>
+                <!-- Inner small bright petals -->
+                <path d="M50,40 Q60,55 50,80 Q40,55 50,40 Z" fill="#fff" opacity="0.95"/>
+                <!-- Yellow lotus core -->
+                <circle cx="50" cy="72" r="6" fill="#ffd700"/>
+              </svg>
+              <div class="lotus-radial-aura"></div>
+            </div>
+            
+            <!-- Float indicators -->
+            <div class="click-instruction">
+              <span class="lang-vi">Chạm vào hoa sen để kính dâng Bác</span>
+              <span class="lang-en">Tap the lotus to show your respect</span>
+              <span class="lang-fr">Cliquez sur le lotus pour rendre hommage</span>
+              <span class="lang-zh">点击荷花以示敬意</span>
+            </div>
+          </div>
+
+          <div class="lotus-stats">
+            <div class="counter-label">
+              <span class="lang-vi">Tổng số hoa sen kính dâng:</span>
+              <span class="lang-en">Total Lotus flowers offered:</span>
+              <span class="lang-fr">Total des fleurs de lotus offertes:</span>
+              <span class="lang-zh">敬献荷花总数：</span>
+            </div>
+            <div class="counter-number" id="lotus-counter">1,905,051</div>
+          </div>
+        </div>
+        <!-- Guestbook Form & Messages Column -->
+        <div class="guestbook-card glass-card">
+          <h3 class="card-title">
+            <span class="lang-vi">Sổ vàng dâng Bác</span>
+            <span class="lang-en">Respectful Reflection Book</span>
+            <span class="lang-fr">Livre d'or des hommages</span>
+            <span class="lang-zh">感恩纪念册</span>
+          </h3>
+
+          <form id="tribute-form" class="tribute-form">
+            <div class="form-group">
+              <label for="visitor-name">
+                <span class="lang-vi">Họ và tên / Đơn vị:</span>
+                <span class="lang-en">Name / Organization:</span>
+                <span class="lang-fr">Nom / Organisation :</span>
+                <span class="lang-zh">姓名/单位：</span>
+              </label>
+              <input type="text" id="visitor-name" name="visitor-name" required placeholder="Nguyễn Văn A..." maxlength="40">
+            </div>
+
+            <div class="form-group">
+              <label for="visitor-message">
+                <span class="lang-vi">Lời bày tỏ tấm lòng:</span>
+                <span class="lang-en">Your tribute message:</span>
+                <span class="lang-fr">Votre message d'hommage :</span>
+                <span class="lang-zh">您的感恩寄语：</span>
+              </label>
+              <textarea id="visitor-message" name="visitor-message" required placeholder="Đời đời nhớ ơn Chủ tịch Hồ Chí Minh vĩ đại..." rows="3" maxlength="200"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submit-btn">
+              <span class="lang-vi">Kính Dâng Lời Tri Ân</span>
+              <span class="lang-en">Submit Tribute Message</span>
+              <span class="lang-fr">Envoyer l'hommage</span>
+              <span class="lang-zh">提交感恩寄语</span>
+            </button>
+          </form>
+
+          <hr class="card-divider">
+
+          <!-- Scrolling Tributes List -->
+          <div class="tributes-scroller">
+            <div class="tributes-list" id="tributes-list">
+              <!-- Dynamically populated from JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Respectful Footer -->
+  <footer class="app-footer">
+    <div class="container text-center">
+      <svg class="footer-emblem" viewBox="0 0 100 100" width="80" height="80" fill="none">
+        <circle cx="50" cy="50" r="45" fill="#A30000" stroke="#FFC72C" stroke-width="3"/>
+        <polygon points="50,20 58,40 78,40 62,53 68,73 50,60 32,73 38,53 22,40 42,40" fill="#FFC72C" />
+        <path d="M25,75 Q50,90 75,75" stroke="#FFC72C" stroke-width="2" fill="none"/>
+      </svg>
+      
+      <p class="footer-text font-serif">
+        <span class="lang-vi">“Đời đời nhớ ơn Chủ tịch Hồ Chí Minh vĩ đại!”</span>
+        <span class="lang-en">“Forever grateful to the great President Ho Chi Minh!”</span>
+        <span class="lang-fr">« Reconnaissance éternelle au grand Président Ho Chi Minh ! »</span>
+        <span class="lang-zh">“伟大的胡志明主席永垂不朽！”</span>
+      </p>
+
+      <p class="footer-subtext">
+        <span class="lang-vi">Trang web tưởng niệm được lập vào ngày 19 tháng 5 năm 2026</span>
+        <span class="lang-en">Memorial website built on May 19, 2026</span>
+        <span class="lang-fr">Site commémoratif créé le 19 mai 2026</span>
+        <span class="lang-zh">纪念网站建立于2026年5月19日</span>
+      </p>
+
+      <p class="footer-copyright">&copy; 2026. Made with respect.</p>
+    </div>
+  </footer>
+
+  <!-- Custom Script File -->
+  <script src="app.js"></script>
+</body>
+</html>
